@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>موقع دردشة متطور</title>
+<style>
+  /* ===================== أساسي ===================== */
+  * {box-sizing: border-box; margin:0; padding:0; font-family: Arial, sans-serif;}
+  body {background-color:#0d0014; color:#fff; display:flex; flex-direction:column; min-height:100vh;}
+  img {max-width:100%; border-radius:10px;}
+  button {cursor:pointer; border:none; border-radius:5px; padding:5px 10px;}
+  input {padding:8px; border-radius:5px; border:none; margin:5px 0;}
+
+  /* ===================== تسجيل الدخول ===================== */
+  #login-section {display:flex; flex-direction:column; align-items:center; justify-content:center; flex:1;}
+  #login-section input, #login-section button {width:90%; max-width:300px; margin:5px 0;}
+  #login-section button {background:linear-gradient(135deg,#5e0066,#b300ff); color:#fff; font-weight:bold;}
+
+  /* ===================== التطبيق ===================== */
+  #app-section {display:none; flex:1; flex-direction:column;}
+  #header {display:flex; justify-content:space-between; align-items:center; padding:10px; background:#1a001f;}
+  #header img {width:40px; height:40px; border-radius:50%;}
+  #header #user-name {font-weight:bold; color:#ffccff;}
+
+  /* ===================== محتوى التطبيق ===================== */
+  #content {flex:1; display:flex; flex-direction:column; padding:5px; overflow:auto;}
+  
+  /* ===================== الشات ===================== */
+  #chat-section {flex:1; display:flex; flex-direction:column; background:linear-gradient(135deg, #2b0031, #5e0066); border-radius:10px; padding:5px; margin:5px 0;}
+  #chat-window {flex:1; overflow-y:auto; display:flex; flex-direction:column; margin-bottom:5px; padding:5px;}
+  .chat-message-container {margin:3px 0;}
+  .message {padding:8px 10px; border-radius:10px; max-width:80%; word-wrap:break-word; position:relative;}
+  .self {align-self:flex-end; background-color:#8e24aa;}
+  .friend {align-self:flex-start; background-color:#5e0066;}
+  .message button {position:absolute; top:-5px; right:-5px; font-size:10px; background:#ff3399; color:#fff;}
+
+  #message-input {width:80%; margin:5px 0; border-radius:5px; padding:8px;}
+  #send-btn {background:#b300ff; color:#fff; font-weight:bold; width:18%; margin-left:2%;}
+
+  /* ===================== رفع الصور والصوتيات ===================== */
+  #image-input, #story-input, #bg-input {margin:5px 0;}
+
+  /* ===================== ستوري ===================== */
+  #stories-list {display:flex; overflow-x:auto; margin:5px 0;}
+  .story {width:70px; height:70px; margin-right:5px; border-radius:50%; border:2px solid #ff33ff; cursor:pointer;}
+
+  /* ===================== مجموعات ===================== */
+  #groups-list {display:flex; overflow-x:auto; margin:5px 0;}
+  #groups-list div {padding:5px 10px; margin-right:5px; background:#330033; border-radius:10px; cursor:pointer;}
+
+  /* ===================== المتابعة ===================== */
+  #friends-list {display:flex; overflow-x:auto; margin:5px 0;}
+  #friends-list div {padding:5px 10px; margin-right:5px; background:#440044; border-radius:10px; cursor:pointer;}
+
+  /* ===================== التجاوب ===================== */
+  @media(max-width:600px){
+    #header {flex-direction:column; align-items:flex-start;}
+    #chat-window .message {max-width:90%;}
+    #send-btn, #message-input {width:100%; margin:3px 0;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===================== تسجيل الدخول ===================== -->
+<section id="login-section">
+  <h2>تسجيل الدخول أو إنشاء حساب</h2>
+  <input type="email" id="email" placeholder="البريد الإلكتروني">
+  <input type="password" id="password" placeholder="كلمة المرور">
+  <button id="login-btn">تسجيل الدخول</button>
+  <button id="signup-btn">إنشاء حساب جديد</button>
+</section>
+
+<!-- ===================== التطبيق ===================== -->
+<section id="app-section">
+  <div id="header">
+    <img id="user-photo" src="default-profile.png" alt="Profile">
+    <span id="user-name"></span>
+  </div>
+
+  <div id="content">
+    <!-- الستوري -->
+    <input type="file" id="story-input" accept="image/*">
+    <div id="stories-list"></div>
+
+    <!-- الشات -->
+    <div id="chat-section">
+      <div id="chat-window"></div>
+      <input type="text" id="message-input" placeholder="اكتب رسالتك...">
+      <button id="send-btn">إرسال</button>
+      <input type="file" id="image-input" accept="image/*,audio/*">
+    </div>
+
+    <!-- مجموعات -->
+    <div id="groups-list"></div>
+
+    <!-- أصدقاء -->
+    <div id="friends-list"></div>
+  </div>
+</section>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-storage.js"></script>
+<script src="firebaseConfig.js"></script>
+<script src="main.js"></script>
+
+</body>
+</html>
